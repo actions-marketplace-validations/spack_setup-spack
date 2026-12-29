@@ -1,5 +1,22 @@
 # Changelog
 
+## v4.0.0
+
+- **BREAKING**: Requires Spack 1.3 or later. The default build cache is built with Spack 1.3+,
+  whose index Spack 1.2 and earlier cannot read. Use v3 for Spack 1.0 to 1.2.
+- `config_path` sets only `SPACK_CONFIG_HOME`, no longer `SPACK_USER_CONFIG_PATH`
+
+## v3.1.0
+
+- Added `config_path` input to use a directory of Spack configuration files as the user scope
+  (sets `SPACK_CONFIG_HOME` and `SPACK_USER_CONFIG_PATH`)
+- `SPACK_ROOT` is now set for all steps, and in the `spack-bash` shell (#25)
+- `spack-bash` and `spack-sh` now work in steps with a different `working-directory`
+- The action's own configuration is written to the site scope explicitly
+- Inputs are passed to shell scripts through environment variables instead of template expansion
+- Checkouts of Spack and the packages repository no longer persist the GitHub token
+- Bumped `actions/checkout` to v7.0.1
+
 ## v3.0.0
 
 - **BREAKING**: Renamed `ref` input to `spack_ref` for clarity
